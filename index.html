@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Bahar için</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-box">
+      <div class="lock-glow"></div>
+      <h2>🔐 Sadece senin için</h2>
+      <p>Burayı açmak için küçük ama özel bir şey bilmen gerekiyor.</p>
+
+      <input
+        type="password"
+        id="passwordInput"
+        placeholder="şifre gir..."
+        autocomplete="off"
+      >
+
+      <button class="primary-btn" onclick="checkPassword()">giriş yap</button>
+      <p id="errorText"></p>
+      <p class="hint-text">ipucu: istersen bu şifreyi sonradan değiştirebilirsin</p>
+    </div>
+  </div>
+
+  <audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+  <main class="container">
+
+    <section id="start" class="card active">
+      <div class="top-mini">küçük ama düşünülmüş bir şey</div>
+
+      <div class="hero-stack">
+        <div class="hero-photo left floating">
+          <img src="sen.jpg" alt="sen">
+        </div>
+        <div class="hero-photo right floating delay">
+          <img src="bahar.jpg" alt="bahar">
+        </div>
+      </div>
+
+      <div class="hero-text">
+        <h1>Merhaba Bahar 🖤</h1>
+
+        <p class="lead">
+          Sana sıradan bir mesaj atıp geçmek istemedim.
+          Biraz düşündüm, biraz uğraştım...
+          ve bizim hissettirdiğimiz şeye benzeyen küçük bir şey hazırlamak istedim.
+        </p>
+
+        <div class="quote-box">
+          bazı şeyler bir anda değil... yavaş yavaş güzel olur.
+        </div>
+
+        <button class="primary-btn" onclick="startExperience()">
+          hazırsan başlayalım 😉
+        </button>
+
+        <p class="small-romantic-note">
+          bazı güzel şeyler aceleyle değil, hissedilerek başlar.
+        </p>
+      </div>
+    </section>
+
+    <section id="page1" class="card hidden">
+      <div class="page-number">01</div>
+      <h2 id="title1" class="typing-title"></h2>
+      <p id="text1" class="typing-text"></p>
+
+      <div class="image-frame hover-glow">
+        <img src="sen.jpg" alt="sen">
+        <div class="image-caption">bazen sakin duranların içinde daha çok şey olur</div>
+      </div>
+
+      <button class="primary-btn" onclick="nextPage()">biraz daha...</button>
+    </section>
+
+    <section id="page2" class="card hidden">
+      <div class="page-number">02</div>
+      <h2 id="title2" class="typing-title"></h2>
+      <p id="text2" class="typing-text"></p>
+
+      <div class="image-frame eye-frame hover-glow">
+        <img src="bahar.jpg" alt="bahar">
+        <div class="image-caption">bazı gülüşler olduğundan daha fazla yer kaplar</div>
+      </div>
+
+      <button class="primary-btn" onclick="nextPage()">devam et ✨</button>
+    </section>
+
+    <section id="page3" class="card hidden">
+      <div class="page-number">03</div>
+      <h2 id="title3" class="typing-title"></h2>
+      <p id="text3" class="typing-text"></p>
+
+      <div class="soft-note">
+        bazı insanlar hayatına sonradan girer...
+        ama sanki uzun zamandır varmış gibi hissettirir.
+      </div>
+
+      <button class="primary-btn" onclick="nextPage()">bir şey daha var</button>
+    </section>
+
+    <section id="question" class="card hidden">
+      <div class="page-number">04</div>
+      <h2>Sence senin en tehlikeli özelliğin ne?</h2>
+      <p class="subtext">Bence birkaç çok güçlü aday var ama önce sen seç 🙂</p>
+
+      <div class="option-list">
+        <button class="option-btn" onclick="answer('Bu güçlü bir aday ama tek mesele bu değil 😌')">Tatlı olman</button>
+        <button class="option-btn" onclick="answer('Bence en tehlikeli taraflarından biri bu olabilir 🙂')">İnsanı kendine alıştırman</button>
+        <button class="option-btn" onclick="answer('Buna itiraz etmek gerçekten zor ✨')">Gülüşün</button>
+        <button class="option-btn" onclick="answer('Tam olarak itiraf etmeye çalıştığım şey bu 💫')">Hepsi</button>
+      </div>
+
+      <div id="replyBox" class="reply-box hidden"></div>
+
+      <button class="primary-btn" onclick="nextPage()">cevabı göster</button>
+    </section>
+
+    <section id="final" class="card hidden final-card">
+      <div class="page-number">05</div>
+
+      <div class="final-photos">
+        <div class="final-photo big hover-glow">
+          <img src="sen.jpg" alt="sen">
+        </div>
+        <div class="final-photo small hover-glow">
+          <img src="bahar.jpg" alt="bahar">
+        </div>
+      </div>
+
+      <h2 id="finalTitle" class="typing-title"></h2>
+      <p id="finalText1" class="typing-text"></p>
+      <p id="finalText2" class="typing-text"></p>
+
+      <div class="final-box">
+        <p>
+          Daha yeni başlıyoruz belki...
+          ama bu hali bile çok güzel.
+        </p>
+        <p>
+          O yüzden bunu sana büyük laflar etmek için değil,
+          içimden gelen bir şeyi hissettirmek için yaptım.
+        </p>
+        <p class="final-highlight">iyi ki geldin 🖤</p>
+      </div>
+
+      <button class="primary-btn" onclick="restartSite()">başa dön</button>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
